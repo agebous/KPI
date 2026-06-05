@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18 KPIs for UX Designers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: #e2e0d8;
+    --border-hover: #c8c5bb;
+    --text: #1a1917;
+    --text-muted: #6b6860;
+    --text-hint: #a09d96;
+    --accent: #1a1917;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  header {
+    padding: 60px 40px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  header h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  header h1 span {
+    font-weight: 500;
+  }
+
+  header p {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .toolbar {
+    max-width: 1100px;
+    margin: 0 auto 28px;
+    padding: 0 40px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.35;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    padding: 10px 14px 10px 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+
+  input[type="search"]:focus { border-color: var(--border-hover); }
+  input[type="search"]::placeholder { color: var(--text-hint); }
+
+  select {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .count {
+    font-size: 13px;
+    color: var(--text-hint);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .filters {
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    padding: 0 40px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--font);
+  }
+
+  .pill:hover { border-color: var(--border-hover); color: var(--text); }
+
+  .pill.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  .pill.active.acquisition { background: #1e5fad; border-color: #1e5fad; }
+  .pill.active.engagement  { background: #0f6e56; border-color: #0f6e56; }
+  .pill.active.usability   { background: #8a5200; border-color: #8a5200; }
+  .pill.active.retention   { background: #4a36b0; border-color: #4a36b0; }
+  .pill.active.revenue     { background: #b03010; border-color: #b03010; }
+
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-name {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .cat-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  .formula-block {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .formula-label {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 4px;
+  }
+
+  .formula-val {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .use {
+    font-size: 12px;
+    color: var(--text-hint);
+    font-style: italic;
+    line-height: 1.5;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 2px;
+  }
+
+  .use strong { font-style: normal; font-weight: 500; color: var(--text-muted); }
+
+  #empty {
+    display: none;
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text-hint);
+    font-size: 14px;
+    grid-column: 1 / -1;
+  }
+
+  /* Category colors */
+  .c-acq .num  { background: #ddeaf8; color: #1e5fad; }
+  .c-acq .cat-tag { background: #ddeaf8; color: #1e5fad; }
+
+  .c-eng .num  { background: #d4f0e5; color: #0f6e56; }
+  .c-eng .cat-tag { background: #d4f0e5; color: #0f6e56; }
+
+  .c-usa .num  { background: #fdefd3; color: #8a5200; }
+  .c-usa .cat-tag { background: #fdefd3; color: #8a5200; }
+
+  .c-ret .num  { background: #e5e2f9; color: #4a36b0; }
+  .c-ret .cat-tag { background: #e5e2f9; color: #4a36b0; }
+
+  .c-rev .num  { background: #fde5dc; color: #b03010; }
+  .c-rev .cat-tag { background: #fde5dc; color: #b03010; }
+
+  @media (max-width: 600px) {
+    header, .toolbar, .filters, .grid { padding: 0 20px; }
+    header { padding-top: 40px; }
+    .grid { grid-template-columns: 1fr; }
+    .count { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>18 KPIs for <span>UX Designers</span></h1>
+  <p>Key metrics every product & UX designer should know</p>
+</header>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="#1a1917" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="#1a1917" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <input type="search" id="search" placeholder="Search by name, formula, use case…" oninput="render()">
+  </div>
+  <select id="sort" onchange="render()">
+    <option value="num">Original order</option>
+    <option value="az">A – Z</option>
+    <option value="cat">By category</option>
+  </select>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="filters" id="filters">
+  <button class="pill active" data-cat="all" onclick="setFilter(this)">All</button>
+  <button class="pill acquisition" data-cat="Acquisition" onclick="setFilter(this)">Acquisition</button>
+  <button class="pill engagement"  data-cat="Engagement"  onclick="setFilter(this)">Engagement</button>
+  <button class="pill usability"   data-cat="Usability"   onclick="setFilter(this)">Usability</button>
+  <button class="pill retention"   data-cat="Retention"   onclick="setFilter(this)">Retention</button>
+  <button class="pill revenue"     data-cat="Revenue"     onclick="setFilter(this)">Revenue</button>
+</div>
+
+<div class="grid" id="grid">
+  <div id="empty">No KPIs match your search.</div>
+</div>
+
+<script>
+const kpis = [
+  {n:1,  name:"Conversion Rate (CVR)",        abbr:"CVR",     cat:"Acquisition", cls:"c-acq", desc:"% of users who complete a desired action out of total visitors.",                    formula:"(Conversions ÷ Total Users) × 100",               use:"Measuring the impact of UX changes on goal completion."},
+  {n:2,  name:"Activation Rate",              abbr:"",        cat:"Acquisition", cls:"c-acq", desc:"% of new users reaching the 'aha' moment in their first session.",                  formula:"(Activated Users ÷ New Signups) × 100",            use:"Evaluating onboarding effectiveness and TTV."},
+  {n:3,  name:"Time to Value (TTV)",          abbr:"TTV",     cat:"Engagement",  cls:"c-eng", desc:"Time from signup to a user's first meaningful outcome.",                            formula:"Timestamp(first value) − Timestamp(signup)",       use:"Reducing friction in early product experience."},
+  {n:4,  name:"Drop-off Rate",                abbr:"",        cat:"Usability",   cls:"c-usa", desc:"% of users abandoning a flow at a specific step.",                                  formula:"(Users lost at step ÷ Users entered) × 100",       use:"Identifying friction points in funnels."},
+  {n:5,  name:"Bounce Rate",                  abbr:"",        cat:"Usability",   cls:"c-usa", desc:"% of single-page sessions with no further interaction.",                            formula:"(Single-page sessions ÷ Total sessions) × 100",    use:"Diagnosing landing page relevance and clarity."},
+  {n:6,  name:"Daily / Monthly Active Users", abbr:"DAU/MAU", cat:"Engagement",  cls:"c-eng", desc:"Unique users active in a given day or month.",                                      formula:"COUNT(DISTINCT users in window)",                   use:"Tracking overall product reach and growth."},
+  {n:7,  name:"Stickiness",                   abbr:"",        cat:"Engagement",  cls:"c-eng", desc:"How often monthly users return on a daily basis.",                                  formula:"(DAU ÷ MAU) × 100",                                use:"Gauging habit formation and engagement depth."},
+  {n:8,  name:"Feature Adoption Rate",        abbr:"",        cat:"Engagement",  cls:"c-eng", desc:"% of users engaging with a specific feature.",                                      formula:"(Feature users ÷ Total users) × 100",              use:"Validating launches and measuring discoverability."},
+  {n:9,  name:"Retention Rate",               abbr:"",        cat:"Retention",   cls:"c-ret", desc:"% of users who return after their initial visit.",                                  formula:"(Retained users ÷ Cohort size) × 100",             use:"Tracking retention health and product-market fit."},
+  {n:10, name:"Task Success Rate",            abbr:"",        cat:"Usability",   cls:"c-usa", desc:"% of users who complete a task without errors.",                                    formula:"(Successful tasks ÷ Total attempts) × 100",        use:"Measuring usability in research and tests."},
+  {n:11, name:"Time on Task",                 abbr:"",        cat:"Usability",   cls:"c-usa", desc:"Avg time taken to complete a defined task.",                                        formula:"Σ Task durations ÷ Task count",                    use:"Benchmarking efficiency before and after changes."},
+  {n:12, name:"Error Rate",                   abbr:"",        cat:"Usability",   cls:"c-usa", desc:"Frequency of user errors during interaction.",                                      formula:"(Errors ÷ Total interactions) × 100",              use:"Surfacing UI confusion and recoverability gaps."},
+  {n:13, name:"Customer Satisfaction (CSAT)", abbr:"CSAT",    cat:"Usability",   cls:"c-usa", desc:"Survey-based rating of satisfaction with a product or task.",                       formula:"(Satisfied responses ÷ Total responses) × 100",    use:"Capturing direct sentiment after key flows."},
+  {n:14, name:"Churn Rate",                   abbr:"",        cat:"Retention",   cls:"c-ret", desc:"% of customers lost over a given period.",                                          formula:"(Lost customers ÷ Start customers) × 100",         use:"Monitoring customer retention and loss."},
+  {n:15, name:"Customer Lifetime Value (LTV)",abbr:"LTV",     cat:"Revenue",     cls:"c-rev", desc:"Predicted revenue from a customer relationship.",                                   formula:"ARPU × Avg customer lifespan",                     use:"Measuring long-term value of each customer."},
+  {n:16, name:"Customer Acquisition Cost",    abbr:"CAC",     cat:"Acquisition", cls:"c-acq", desc:"Average spend to acquire a new paying customer.",                                   formula:"Marketing spend ÷ New customers",                  use:"Assessing efficiency of acquisition channels."},
+  {n:17, name:"MRR / ARR",                    abbr:"MRR/ARR", cat:"Revenue",     cls:"c-rev", desc:"Monthly or Annual Recurring Revenue.",                                              formula:"Σ Recurring subscription revenue",                 use:"Tracking revenue stability and growth over time."},
+  {n:18, name:"Net Revenue Retention",        abbr:"NRR",     cat:"Revenue",     cls:"c-rev", desc:"Revenue retained from existing customers, including expansion.",                    formula:"(Start MRR + Expansion − Churn) ÷ Start MRR",     use:"Evaluating health of existing customer base."},
+];
+
+let activeFilter = "all";
+
+function setFilter(btn) {
+  document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeFilter = btn.dataset.cat;
+  render();
+}
+
+function render() {
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  const sort = document.getElementById("sort").value;
+
+  let list = kpis.filter(k => {
+    if (activeFilter !== "all" && k.cat !== activeFilter) return false;
+    if (!q) return true;
+    return [k.name, k.abbr, k.cat, k.desc, k.formula, k.use].some(s => s.toLowerCase().includes(q));
+  });
+
+  if (sort === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+  else if (sort === "cat") list = [...list].sort((a, b) => a.cat.localeCompare(b.cat) || a.n - b.n);
+  else list = [...list].sort((a, b) => a.n - b.n);
+
+  document.getElementById("count").textContent = list.length + " of " + kpis.length + " metrics";
+
+  const grid = document.getElementById("grid");
+  const empty = document.getElementById("empty");
+
+  if (!list.length) {
+    grid.innerHTML = '<div id="empty" style="display:block;text-align:center;padding:80px 20px;color:#a09d96;font-size:14px;grid-column:1/-1">No KPIs match your search.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(k => `
+    <div class="card ${k.cls}">
+      <div class="card-top">
+        <div class="num">${k.n}</div>
+        <div>
+          <div class="card-name">${k.name}${k.abbr ? ' <span style="font-weight:300;color:var(--text-muted)">· ' + k.abbr + '</span>' : ''}</div>
+        </div>
+      </div>
+      <div><span class="cat-tag">${k.cat}</span></div>
+      <p class="desc">${k.desc}</p>
+      <div class="formula-block">
+        <div class="formula-label">Formula</div>
+        <div class="formula-val">${k.formula}</div>
+      </div>
+      <p class="use"><strong>Use when:</strong> ${k.use}</p>
+    </div>
+  `).join("");
+}
+
+render();
+</script>
+</body>
+</html>
